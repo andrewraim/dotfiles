@@ -86,7 +86,16 @@ local blocks = {
 	sep(),
 	--]]
 	oxwm.bar.block.shell({
-		format = "tmux {}",
+		format = " {}",
+		command = "wmctrl -l | wc -l",
+		interval = 2,
+		color = colors.grey,
+		underline = false,
+		click = { command = lpath .. "rofi-menu windows" },
+	}),
+	sep(),
+	oxwm.bar.block.shell({
+		format = " {}",
 		command = 'command -v tmux > /dev/null && tmux ls 2>/dev/null | wc -l || echo "?"',
 		interval = 2,
 		color = colors.grey,
@@ -111,13 +120,35 @@ local blocks = {
 		underline = false,
 	}),
 	sep(),
+	oxwm.bar.block.battery({
+		format = "Bat {}%",
+		charging = "Bat {}+",
+		discharging = "Bat {}-",
+		full = "Bat {}%",
+		interval = 30,
+		color = colors.grey,
+		underline = false,
+		-- click: run a command when the block is clicked
+		-- click = "alacritty -e btop",
+		-- click = { command = "bluetui", floating = true },
+	}),
+	sep(),
 	oxwm.bar.block.shell({
-		format = "Vol {}",
+		format = " {}",
 		command = lpath .. "get-volume",
 		interval = 1,
 		color = colors.grey,
 		underline = false,
 		click = "pavucontrol-qt",
+	}),
+	sep(),
+	oxwm.bar.block.shell({
+		format = " {}",
+		command = "brightnessctl -m | awk -F, '{print $4}'",
+		interval = 1,
+		color = colors.grey,
+		underline = false,
+		click = { command = "arandr" },
 	}),
 	sep(),
 	oxwm.bar.block.datetime({
@@ -126,18 +157,6 @@ local blocks = {
 		interval = 1,
 		color = colors.grey,
 		underline = false,
-	}),
-	oxwm.bar.block.battery({
-		format = "Bat: {}%",
-		charging = "⚡ Bat: {}%",
-		discharging = "- Bat: {}%",
-		full = "✓ Bat: {}%",
-		interval = 30,
-		color = colors.gray,
-		underline = true,
-		-- click: run a command when the block is clicked
-		-- click = "alacritty -e btop",
-		-- click = { command = "bluetui", floating = true },
 	}),
 	oxwm.bar.block.systray({
 		color = colors.fg,
@@ -217,6 +236,7 @@ oxwm.gaps.set_outer(5, 5)
 -------------------------------------------------------------------------------
 -- For some reason, the tags in these rules seem to be interpreted as 1-based.
 oxwm.rule.add({ instance = "gimp", floating = true })
+oxwm.rule.add({ instance = "arandr", floating = true })
 oxwm.rule.add({ instance = "blueman-manager", floating = true })
 oxwm.rule.add({ instance = "qalculate-qt", floating = true })
 oxwm.rule.add({ instance = "chromium", tag = 1, width = 1 })
