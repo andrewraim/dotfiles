@@ -120,6 +120,15 @@ local blocks = {
 		underline = false,
 	}),
 	sep(),
+	oxwm.bar.block.shell({
+		format = " {}",
+		command = lpath .. "get-volume",
+		interval = 1,
+		color = colors.grey,
+		underline = false,
+		click = "pavucontrol-qt",
+	}),
+	sep(),
 	oxwm.bar.block.battery({
 		format = "Bat {}%",
 		charging = "Bat {}+",
@@ -132,16 +141,6 @@ local blocks = {
 		-- click = "alacritty -e btop",
 		-- click = { command = "bluetui", floating = true },
 	}),
-	sep(),
-	oxwm.bar.block.shell({
-		format = " {}",
-		command = lpath .. "get-volume",
-		interval = 1,
-		color = colors.grey,
-		underline = false,
-		click = "pavucontrol-qt",
-	}),
-	sep(),
 	oxwm.bar.block.shell({
 		format = " {}",
 		command = "brightnessctl -m | awk -F, '{print $4}'",
