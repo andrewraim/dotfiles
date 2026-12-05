@@ -1,0 +1,8 @@
+#!/bin/bash
+
+# Insert date at the prompt with Ctrl-Space and then d ("date")
+bind -x '"\C-@d": "insert_date"'
+
+# Print terminal dimensions with Ctrl-Space and then c ("columns")
+bind -x '"\C-@c": "term_dim"'
+

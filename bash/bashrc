@@ -1,0 +1,27 @@
+#!/bin/bash
+
+CONFIG=${HOME}/.config/bash
+
+# Local; to be run first
+if [ -f "${CONFIG}/local-pre" ]; then
+	source "${CONFIG}/local-pre"
+fi
+
+# Bash settings
+source ${CONFIG}/settings
+
+# Configure prompt
+source ${CONFIG}/prompt
+
+# Alias definitions
+source ${CONFIG}/aliases
+
+# Application-specific settings
+source ${CONFIG}/apps
+
+# Shell functions
+source ${CONFIG}/functions
+
+# Binds
+source ${CONFIG}/binds
+

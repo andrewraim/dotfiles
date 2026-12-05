@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Make less more friendly for non-text input files, see lesspipe man page
+[ -x /usr/bin/lesspipe ] && eval "$(SHELL=/bin/sh lesspipe)"
+[ -x /usr/bin/lesspipe.sh ] && eval "$(SHELL=/bin/sh lesspipe.sh)"
+
+# Make vi the default editor
+export EDITOR=vim
+
+# fzf integration
+eval "$(fzf --bash)"
+
+# fcitx for language input
+export XMODIFIERS=@im=fcitx
+export GTK_IM_MODULE=fcitx
+export QT_IM_MODULE=fcitx
+
+# Rust
+# source ~/.cargo/env
+
+# For locally installed apps, the recommended workflow is to place the
+# executable (or symlink) into local bin. Only add environment variables
+# if they are needed by the app.
+export PATH=$HOME/.local/bin:$PATH
+
+# Connect to SSH agent; assumes service is running
+export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
+
+# QT6 theme setting (experimental)                                               
+export QT_QPA_PLATFORMTHEME=qt6ct
+

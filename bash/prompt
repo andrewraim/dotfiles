@@ -1,0 +1,165 @@
+#!/bin/bash
+
+# Set variable identifying the chroot you work in
+if [ -z "${debian_chroot:-}" ] && [ -r /etc/debian_chroot ]; then
+	debian_chroot="$(cat /etc/debian_chroot) "
+fi
+
+# Check for color support; assume compliance with Ecma-48 (ISO/IEC-6429)
+if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
+	if [ "$(tput colors)" -ge "256" ]; then
+		# Color bar
+		# COL_CLR_FG="\033[38;5;016m"
+		# COL_SET_FG="\033[38;5;016m"
+		# COL_CLR_BG="\033[48;5;063m"
+		# COL_SET_BG="\033[48;5;065m"
+
+		# Subtle
+		COL_CLR_FG="\033[38;5;246m"
+		COL_SET_FG="\033[38;5;226m"
+		unset COL_CLR_BG
+		unset COL_SET_BG
+	else
+		COL_CLR_FG="\033[38;5;016m"
+		COL_SET_FG="\033[38;5;011m"
+		COL_CLR_BG="\033[48;5;004m"
+		COL_SET_BG="\033[48;5;002m"
+	fi
+
+	COL_OFF="\033[0m"
+fi
+
+# Check if we are at the raw command line or a terminal emulator.
+# <https://bbs.archlinux.org/viewtopic.php?id=286078>
+# At raw command line, `tty` returns something like "/dev/ttyX"
+# At terminal emulator, `tty` returns something like "/dev/pts/*"
+if [[ "$(tty)" == /dev/pts/* ]]; then
+	# The prompt glyph is unicode character '2771'.
+	PATH_SEP="❙"
+	GIT_SEP="➜"
+	PROMPT_CHAR="❱"
+else
+	PATH_SEP="|"
+	GIT_SEP="->"
+	PROMPT_CHAR=">"
+	unset COL_CLR_FG
+	unset COL_SET_FG
+	unset COL_CLR_BG
+	unset COL_SET_BG
+fi
+
+prompt_git()
+{
+	basedir=$(git rev-parse --show-toplevel 2> /dev/null) || return 0
+	repo="${basedir##*/}"  ## basename of basedir
+
+	# Truncate the repo name if it's long
+	len=${#repo}
+	if [ $len -gt 8 ]; then
+		echo -ne " ${GIT_SEP} ${repo:0:8}…"
+	else
+		echo -ne " ${GIT_SEP} ${repo}"
+	fi
+
+	branch=$(git rev-parse --abbrev-ref HEAD 2> /dev/null) || return 0
+
+	# Truncate the branch name if it's long
+	len=${#branch}
+	if [ $len -gt 8 ]; then
+		echo -ne ":${branch:0:8}…"
+	else
+		echo -ne ":${branch}"
+	fi
+}
+
+prompt_ecode()
+{
+	[[ "$1" == "0" ]] || echo -ne "[$1] "
+	return $1
+}
+
+prompt_color()
+{
+	if [ "$1" == "0" ]; then
+		echo -ne "${COL_CLR_FG}${COL_CLR_BG}"
+	else
+		echo -ne "${COL_SET_FG}${COL_SET_BG}"
+	fi
+
+	return $1
+}
+
+# If cwd is longer than a given limit, abbreviate the folder names at the
+# beginning of the path.
+prompt_path() {
+	limit=24
+	path="${PWD/#$HOME/\~}"  ## PWD with home folder replaced by '~'
+	tok=""
+	end=""
+
+	if [ "${#path}" -le "${limit}" ]; then
+		echo -ne ${path}
+		return 0
+	fi
+
+	while [ "$tok" != "$path" ];
+	do
+		tok="${path##*/}"  ## basename of path
+		path="${path%/*}"  ## dirname of path
+
+		if [ "$tok" == "/" ]; then
+			# We're at the root; prepend one '/'
+			end="/$end"
+		elif [ "${#end}" -gt "${limit}" ]; then
+			# Our suffix path exceeds limit, so only include one character
+			# of the prefix from tok.
+			end="${tok:0:1}/$end"
+		else
+			# Add the entire token and a '/'
+			end="$tok/$end"
+		fi
+	done
+
+	echo -ne ${end}
+}
+
+# Information on first line (with colors if set above) and a prompt on second
+# line. The first part calls a function with the return code from the last
+# command.
+PS1='\[$(prompt_color $?)\]'
+PS1+='$(prompt_ecode $?)'
+PS1+="${debian_chroot:+($debian_chroot)}"
+PS1+='\u'
+PS1+='@'
+PS1+=`[[ -v HOST_ALIAS ]] && echo ${HOST_ALIAS} || echo -ne '\h'`
+PS1+=" ${PATH_SEP} "
+PS1+='$(prompt_path)'
+PS1+='$(prompt_git)'
+PS1+="\[$COL_OFF\]"
+PS1+='\n'
+PS1+="${PROMPT_CHAR}"
+PS1+=" "
+
+# Prompt for continued lines
+PS2="${PROMPT_CHAR} "
+
+# Number of parent directories to show in '\h'
+# PROMPT_DIRTRIM=2
+
+export PS1
+export PS2
+
+# Set window title for some terminals that don't do it themselves
+case $TERM in
+	rxvt|*term|st*)
+		PROMPT_COMMAND='echo -ne "\033]0;st $(basename $PWD)\007"'
+	;;
+	foot*)
+		# I found this at
+		# <https://www.reddit.com/r/swaywm/comments/u47nd0/comment/i4w3mxh>.
+		# It seems to cause the prompt to glitch out, so commented it out for
+		# now. Should it also set PROMPT_COMMAND like the ones above?
+		# PS1='\e]2;term \W'$PS1
+	;;
+esac
+
