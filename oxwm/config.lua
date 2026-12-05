@@ -100,7 +100,7 @@ local blocks = {
 		interval = 5,
 		color = colors.grey,
 		underline = false,
-		click = { command = "blueman-manager", floating = true },
+		click = { command = "blueman-manager" },
 	}),
 	sep(),
 	oxwm.bar.block.shell({
@@ -217,6 +217,7 @@ oxwm.gaps.set_outer(5, 5)
 -------------------------------------------------------------------------------
 -- For some reason, the tags in these rules seem to be interpreted as 1-based.
 oxwm.rule.add({ instance = "gimp", floating = true })
+oxwm.rule.add({ instance = "blueman-manager", floating = true })
 oxwm.rule.add({ instance = "qalculate-qt", floating = true })
 oxwm.rule.add({ instance = "chromium", tag = 1, width = 1 })
 oxwm.rule.add({ instance = "rstudio", tag = 3, width = 1 })
