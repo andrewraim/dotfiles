@@ -1,0 +1,17 @@
+# Set up screen locking
+killall -q xss-lock
+xset s on
+xset s 600 30
+xset +dpms
+xset dpms 0 1200 0
+xss-lock -- slock &
+
+# Workaround for problems with xdg-desktop-portal service. This causes some
+# applications to take a very long time to start up.
+export XDG_CURRENT_DESKTOP=sway
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+
+# Start oxwm
+exec ${HOME}/.local/bin/oxwm
+
