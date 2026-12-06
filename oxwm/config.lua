@@ -93,7 +93,6 @@ local blocks = {
 		underline = false,
 		click = { command = lpath .. "rofi-menu windows" },
 	}),
-	sep(),
 	oxwm.bar.block.shell({
 		format = " {}",
 		command = 'command -v tmux > /dev/null && tmux ls 2>/dev/null | wc -l || echo "?"',
@@ -111,7 +110,6 @@ local blocks = {
 		underline = false,
 		click = { command = "blueman-manager" },
 	}),
-	sep(),
 	oxwm.bar.block.shell({
 		format = "{}",
 		command = lpath .. "network-status --eth=enp4s0",
@@ -128,7 +126,6 @@ local blocks = {
 		underline = false,
 		click = "pavucontrol-qt",
 	}),
-	sep(),
 	oxwm.bar.block.battery({
 		format = "Bat {}%",
 		charging = "Bat {}+",
