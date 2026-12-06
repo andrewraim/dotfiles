@@ -1,0 +1,63 @@
+# the default speed for mouse movement and scrolling
+baseMouseSpeed: 500.0
+baseScrollSpeed: 20.0
+
+# the rest of the config defines the layers with their bindings
+layers:
+
+# The first layer is active at start
+- name: initial
+  bindings:
+    # when capslock is held, treat it as a modifier
+    capslock: tap-hold-next capslock ; toggle-layer caps_mod ; 300
+
+# In capslock modifier mode, only specific keys invoke mouse mode
+- name: caps_mod
+  passThrough: true
+  bindings:
+    s: layer mouse   # "Clicks" to enter mouse mode
+    d: layer mouse
+    f: layer mouse
+    right: end       # Navigation keys
+    left:  home
+    down:  pagedown
+    up:    pageup
+
+# a layer for mouse movement
+- name: mouse
+  # when true, keys that are not mapped keep their original meaning
+  passThrough: false
+  bindings:
+    l: move  1  0
+    j: move -1  0
+    k: move  0  1
+    i: move  0 -1
+    o: scroll down
+    u: scroll up
+    w: speed 2.0
+    r: speed 0.5
+    f: button left
+    d: button middle
+    s: button right
+
+    # Reload coonfiguration file
+    backspace: reload-config
+
+    # quit mouse layer
+    esc: layer initial
+
+    # keep the mouse layer active
+    space: layer mouse
+
+    # Let shift pass through
+    leftshift: leftshift
+    rightshift: rightshift
+
+    # Alternative bindings
+    right: move  1  0
+    left:  move -1  0
+    down:  move  0  1
+    up:    move  0 -1
+    pageup:  scroll up
+    pagedown:  scroll down
+

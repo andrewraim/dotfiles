@@ -1,0 +1,9 @@
+[Unit]
+Description=mouseless
+
+[Service]
+Type=simple
+ExecStart=/home/araim/.local/bin/mouseless --config /home/araim/.config/mouseless/config.yaml
+
+[Install]
+WantedBy=default.target
