@@ -1,0 +1,36 @@
+options(prompt = "R> ")
+
+utils::assignInNamespace(
+  "q", 
+  function(save = "no", status = 0, runLast = TRUE) 
+  {
+    .Internal(quit(save, status, runLast))
+  }, 
+  "base"
+)
+
+utils::assignInNamespace(
+  "quit", 
+  function(save = "no", status = 0, runLast = TRUE) 
+  {
+    .Internal(quit(save, status, runLast))
+  }, 
+  "base"
+)
+
+# If we're not in Rstudio, we're probably running from the console
+if (Sys.getenv("RSTUDIO") != "1") {
+	# Check if the colorout package is available
+	if ("colorout" %in% utils::installed.packages()) {
+		library(colorout)
+
+		# Check if terminal is running in a known 256 color mode
+		# If so, use a modification of the first "dark" theme from the help page for setOutputColors
+		if ( Sys.getenv("TERM") %in% c("screen-256color", "xterm-256color", "tmux-256color") ) {
+			setOutputColors(normal = 255, negnum = 183, zero = 114, number = 51,
+				date = 43, string = 79, const = 75, zero.limit = 0.1, verbose = FALSE)
+		}
+	}
+}
+
+

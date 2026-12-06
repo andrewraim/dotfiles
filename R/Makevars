@@ -1,0 +1,16 @@
+# AMR
+# Compile with optimization level 3 and debugging symbols turned off.
+# The latter prevents compiled .so files from becoming huge,
+CFLAGS=-O3 -g0
+CXXFLAGS=-O3 -g0
+CXX11FLAGS=-O3 -g0
+CXX14FLAGS=-O3 -g0
+
+# OLD STUFF BELOW...
+# CXXFLAGS = -fpic  -g -O3 -Wall -pedantic -mtune=native
+# VER=-3.5
+# CXX=clang++$(VER) -stdlib=libstdc++
+# CC=clang$(VER)
+# SHLIB_CXXLD=clang++$(VER)
+# FC=ccache gfortran
+# F77=ccache gfortran
