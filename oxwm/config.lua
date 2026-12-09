@@ -116,6 +116,7 @@ local blocks = {
 		interval = 5,
 		color = colors.grey,
 		underline = false,
+		-- click = { command = lpath .. 'rofi-menu main -filter "wifi" -auto-select' },
 	}),
 	sep(),
 	oxwm.bar.block.shell({
