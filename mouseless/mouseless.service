@@ -3,7 +3,7 @@ Description=mouseless
 
 [Service]
 Type=simple
-ExecStart=/home/araim/.local/bin/mouseless --config /home/araim/.config/mouseless/config.yaml
+ExecStart=%h/.local/bin/mouseless --config %h/.config/mouseless/config.yaml
 
 [Install]
 WantedBy=default.target

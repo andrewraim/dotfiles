@@ -9,6 +9,8 @@
 -- The Lua Language Server provides autocomplete and type checking.
 -------------------------------------------------------------------------------
 
+local settings = require("settings")
+
 ---Load type definitions for LSP
 ---@module 'oxwm'
 
@@ -21,6 +23,7 @@
 local lpath = os.getenv("HOME") .. "/.local/bin/"
 local modkey = "Mod4"
 local terminal = lpath .. "st"
+
 
 -- Color palette - customize these to match your theme
 -- Alternatively you can import other files in here, such as
@@ -116,7 +119,7 @@ local blocks = {
 		interval = 5,
 		color = colors.grey,
 		underline = false,
-		-- click = { command = lpath .. 'rofi-menu main -filter "wifi" -auto-select' },
+		click = { command = settings.network_widget },
 	}),
 	sep(),
 	oxwm.bar.block.shell({
@@ -232,10 +235,15 @@ oxwm.gaps.set_outer(5, 5)
 -- Window Rules
 -------------------------------------------------------------------------------
 -- For some reason, the tags in these rules seem to be interpreted as 1-based.
+
+-- These windows should float by default
 oxwm.rule.add({ instance = "gimp", floating = true })
 oxwm.rule.add({ instance = "arandr", floating = true })
+oxwm.rule.add({ instance = "yad", floating = true })
 oxwm.rule.add({ instance = "blueman-manager", floating = true })
 oxwm.rule.add({ instance = "qalculate-qt", floating = true })
+
+-- These should be placed on specific tags
 oxwm.rule.add({ instance = "chromium", tag = 1, width = 1 })
 oxwm.rule.add({ instance = "rstudio", tag = 3, width = 1 })
 oxwm.rule.add({ instance = "texstudio", tag = 4, width = 0.5 })
