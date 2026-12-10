@@ -9,7 +9,7 @@
 -- The Lua Language Server provides autocomplete and type checking.
 -------------------------------------------------------------------------------
 
-local settings = require("settings")
+local machine = require("machine")
 
 ---Load type definitions for LSP
 ---@module 'oxwm'
@@ -23,7 +23,6 @@ local settings = require("settings")
 local lpath = os.getenv("HOME") .. "/.local/bin/"
 local modkey = "Mod4"
 local terminal = lpath .. "st"
-
 
 -- Color palette - customize these to match your theme
 -- Alternatively you can import other files in here, such as
@@ -119,7 +118,7 @@ local blocks = {
 		interval = 5,
 		color = colors.grey,
 		underline = false,
-		click = { command = settings.network_widget },
+		click = { command = machine.network_widget },
 	}),
 	sep(),
 	oxwm.bar.block.shell({
