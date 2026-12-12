@@ -209,7 +209,7 @@ oxwm.scroll.set_width_presets({ 1/3, 1/2, 1 })
 -- Set the default attach method, similar to the patches from dwm
 -- Available methods: "aside" (default), "top", "bottom", "above", "below"
 -- For example "above" makes new clients appear above the currently selected one
-oxwm.set_attach_method("aside")
+oxwm.set_attach_method("below")
 
 -------------------------------------------------------------------------------
 -- Appearance
