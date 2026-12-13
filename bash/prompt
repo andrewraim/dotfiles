@@ -69,8 +69,13 @@ prompt_git()
 	fi
 
 	# Repo name can be a little redundant
-	# echo -ne " ${GIT_SEP} ${repo}:${branch}"
-	echo -ne " ${GIT_SEP} ${branch}"
+	# if [ ! -z ${repo} && ! -z ${branch}  ]; then
+	#	echo -ne " ${GIT_SEP} ${repo}:${branch}"
+	# fi
+
+	if [ ! -z ${branch} ]; then
+		echo -ne " ${GIT_SEP} ${branch}"
+	fi
 }
 
 prompt_ecode()
