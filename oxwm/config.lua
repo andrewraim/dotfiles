@@ -156,7 +156,14 @@ local blocks = {
 		interval = 1,
 		color = colors.grey,
 		underline = false,
-		-- click = { command = lpath .. "wm-status fetch" },
+	}),
+	oxwm.bar.block.shell({
+		format = "",
+		command = "",
+		interval = 999999999,
+		color = colors.grey,
+		underline = false,
+		click = { command = lpath .. "wm-popup fetch" },
 	}),
 	oxwm.bar.block.systray({
 		color = colors.fg,
