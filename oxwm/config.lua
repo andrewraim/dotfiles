@@ -296,6 +296,10 @@ oxwm.key.bind({ modkey }, "S",
 oxwm.key.bind({ modkey, "Shift" }, "S",
 	oxwm.spawn("maim -s | xclip -selection clipboard -t image/png"))
 
+-- Copy date to clipboard
+oxwm.key.bind({ modkey }, "T",
+	oxwm.spawn("date '+%Y-%m-%d' | tr -d '\n' | xclip -selection clipboard"))
+
 -- Launcher commands
 oxwm.key.bind({ modkey }, "P", oxwm.spawn({ "arandr" }))
 oxwm.key.bind({ "Control", "Mod1" }, "Delete", oxwm.spawn({ lpath .. "rofi-menu lock" }))
