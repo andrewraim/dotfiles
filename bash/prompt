@@ -50,26 +50,27 @@ fi
 
 prompt_git()
 {
-	basedir=$(git rev-parse --show-toplevel 2> /dev/null) || return 0
-	repo="${basedir##*/}"  ## basename of basedir
+	basedir=$(git rev-parse --show-toplevel 2> /dev/null) || echo ""
 
-	# Truncate the repo name if it's long
-	len=${#repo}
-	if [ $len -gt 8 ]; then
-		echo -ne " ${GIT_SEP} ${repo:0:8}…"
-	else
-		echo -ne " ${GIT_SEP} ${repo}"
-	fi
+	# repo="${basedir##*/}"  ## basename of basedir
+	# 
+	# # Truncate the repo name if it's long
+	# len=${#repo}
+	# if [ $len -gt 16 ]; then
+	#	repo="${repo:0:16}…"
+	# fi
 
-	branch=$(git rev-parse --abbrev-ref HEAD 2> /dev/null) || return 0
+	branch=$(git rev-parse --abbrev-ref HEAD 2> /dev/null) || echo ""
 
 	# Truncate the branch name if it's long
 	len=${#branch}
-	if [ $len -gt 8 ]; then
-		echo -ne ":${branch:0:8}…"
-	else
-		echo -ne ":${branch}"
+	if [ $len -gt 16 ]; then
+		branch="${branch:0:16}…"
 	fi
+
+	# Repo name can be a little redundant
+	# echo -ne " ${GIT_SEP} ${repo}:${branch}"
+	echo -ne " ${GIT_SEP} ${branch}"
 }
 
 prompt_ecode()
