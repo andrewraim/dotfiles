@@ -88,16 +88,16 @@ local blocks = {
 	sep(),
 	--]]
 	oxwm.bar.block.shell({
-		format = " {}",
-		command = "wmctrl -l | wc -l",
+		format = "{}",
+		command = lpath .. "wm-status windows",
 		interval = 2,
 		color = colors.grey,
 		underline = false,
 		click = { command = lpath .. "rofi-menu windows" },
 	}),
 	oxwm.bar.block.shell({
-		format = " {}",
-		command = 'command -v tmux > /dev/null && tmux ls 2>/dev/null | wc -l || echo "?"',
+		format = "{}",
+		command = lpath .. "wm-status tmux",
 		interval = 2,
 		color = colors.grey,
 		underline = false,
@@ -106,7 +106,7 @@ local blocks = {
 	sep(),
 	oxwm.bar.block.shell({
 		format = "{}",
-		command = lpath .. "bluetooth-status",
+		command = lpath .. "wm-status bluetooth",
 		interval = 5,
 		color = colors.grey,
 		underline = false,
@@ -114,7 +114,7 @@ local blocks = {
 	}),
 	oxwm.bar.block.shell({
 		format = "{}",
-		command = lpath .. "network-status",
+		command = lpath .. "wm-status network",
 		interval = 5,
 		color = colors.grey,
 		underline = false,
@@ -123,7 +123,7 @@ local blocks = {
 	sep(),
 	oxwm.bar.block.shell({
 		format = "{}",
-		command = lpath .. "volume-status",
+		command = lpath .. "wm-status volume",
 		interval = 1,
 		color = colors.grey,
 		underline = false,
@@ -143,7 +143,7 @@ local blocks = {
 	}),
 	oxwm.bar.block.shell({
 		format = "{}",
-		command = lpath .. "monitor-status",
+		command = lpath .. "wm-status monitor",
 		interval = 1,
 		color = colors.grey,
 		underline = false,
@@ -156,6 +156,7 @@ local blocks = {
 		interval = 1,
 		color = colors.grey,
 		underline = false,
+		-- click = { command = lpath .. "wm-status fetch" },
 	}),
 	oxwm.bar.block.systray({
 		color = colors.fg,
