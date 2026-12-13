@@ -58,7 +58,7 @@ colors.sep = colors.grey2
 -- The default is 9. To use more, add entries here and uncomment the matching
 -- keybinds for tags 10-12 further down in this file.
 -- local tags = { "1", "2", "3", "4", "5", "6", "7", "8", "9" }
-local tags = { "", "", "", "", "", "6", "7", "8", "9" };
+local tags = { "", "", "", "", "󰧮", "6", "7", "8", "9" };
 
 -- Font for the status bar (use "fc-list" to see available fonts)
 local bar_font = "JetBrainsMono Nerd Font Propo:style=Medium:size=12"
