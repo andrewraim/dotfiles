@@ -249,6 +249,7 @@ oxwm.rule.add({ instance = "arandr", floating = true })
 oxwm.rule.add({ instance = "yad", floating = true })
 oxwm.rule.add({ instance = "blueman-manager", floating = true })
 oxwm.rule.add({ instance = "qalculate-qt", floating = true })
+oxwm.rule.add({ instance = "system-config-printer", floating = true })
 
 -- These should be placed on specific tags
 oxwm.rule.add({ instance = "chromium", tag = 1, width = 1 })
