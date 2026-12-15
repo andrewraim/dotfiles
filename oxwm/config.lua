@@ -118,7 +118,7 @@ local blocks = {
 		interval = 5,
 		color = colors.grey,
 		underline = false,
-		click = { command = machine.network_widget },
+		click = { command = lpath .. "wm-popup network" },
 	}),
 	sep(),
 	oxwm.bar.block.shell({
