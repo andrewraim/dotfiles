@@ -137,9 +137,7 @@ local blocks = {
 		interval = 30,
 		color = colors.grey,
 		underline = false,
-		-- click: run a command when the block is clicked
-		-- click = "alacritty -e btop",
-		-- click = { command = "bluetui", floating = true },
+		click = { command = lpath .. "wm-popup battery" },
 	}),
 	oxwm.bar.block.shell({
 		format = "{}",
