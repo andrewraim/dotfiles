@@ -9,17 +9,22 @@ usage()
 {
 	echo "Use fzf to open a Git repo"
 	echo ""
-	echo "Usage: $PROGNAME [-s | -w]"
+	echo "Usage: $PROGNAME [-h] [-s | -w]"
 	echo ""
+	echo "  -h: print usage"
 	echo "  -s: open repo in tmux session"
 	echo "  -w: open repo in tmux window in current session"
 	echo ""
 	echo "If neither -s or -t is specified, launch a terminal in the repo."
-	echo "Both options -s and -t cannot be specified at once."
+	echo "Both -s and -t cannot be specified at once."
 }
 
-while getopts "sw" opt; do
+while getopts "hsw" opt; do
 	case "$opt" in
+		y)
+		usage
+		exit 0
+		;;
 		s)
 		session=true
 		;;
