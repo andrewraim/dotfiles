@@ -103,6 +103,13 @@ local blocks = {
 		underline = false,
 		click = { command = lpath .. "rofi-menu tmux-sessions" },
 	}),
+	oxwm.bar.block.shell({
+		format = "{}",
+		command = lpath .. "wm-status docker",
+		interval = 10,
+		color = colors.grey,
+		underline = false,
+	}),
 	sep(),
 	oxwm.bar.block.shell({
 		format = "{}",
