@@ -1,0 +1,82 @@
+#!/bin/bash
+
+PROGNAME=$(basename $0)
+
+window=false
+session=false
+
+usage()
+{
+	echo "Use fzf to open a Git repo"
+	echo ""
+	echo "Usage: $PROGNAME [-s | -w]"
+	echo ""
+	echo "  -s: open repo in tmux session"
+	echo "  -w: open repo in tmux window in current session"
+	echo ""
+	echo "If neither -s or -t is specified, launch a terminal in the repo."
+	echo "Both options -s and -t cannot be specified at once."
+}
+
+while getopts "sw" opt; do
+	case "$opt" in
+		s)
+		session=true
+		;;
+		w)
+		window=true
+		;;
+		*)
+		usage
+		exit 1
+		;;
+	esac
+done
+shift $((OPTIND - 1))
+
+if "$session" && "$window"; then
+	usage
+	exit 1
+fi
+
+# Paths containing git projects (exactly one level below)
+repo_file="${HOME}/.config/git/repos"
+if [ ! -f "${repo_file}" ]; then
+	echo "${repo_file} does not exist" >&2
+	exit 1
+fi
+
+repo_paths=()
+while IFS= read -r line || [[ -n "$line" ]]; do
+	[[ "$line" =~ ^[[:space:]]*(#|$) ]] && continue
+	line="${line/#\~/$HOME}"
+	line="${line@P}"
+	repo_paths+=("$line")
+done < ${repo_file}
+
+# Find folders that contain .git folders and display list in fzf
+dir=$(find "${repo_paths[@]}" -maxdepth 2 -type d -name '.git' 2>/dev/null | 
+	xargs -d '\n' dirname |
+	fzf --height 100% --reverse --border --prompt="Open project as session: ")
+
+# Check if something failed (includes selection being cancelled)
+status=$?
+if [[ "${status}" -ne 0 ]]; then
+ 	exit ${status}
+fi
+
+repo_name=$(basename ${dir})
+repo_path="$(realpath "$dir")"
+
+if $session; then
+	# Start a tmux session (or load if it already exists) with the selection in
+	# a new terminal via XDG.
+	x-terminal-emulator --title "${repo_name}" -d "${repo_path}" -e tmux new-session -A -s "${repo_name}"
+elif $window; then
+	# Start a tmux window in the current session with the selection.
+	tmux new-window -c "${repo_path}" -n "${repo_name}"
+else
+	# Launch a terminal with the selection via XDG.
+	x-terminal-emulator --title "${repo_name}" -d "${repo_path}"
+fi
+
