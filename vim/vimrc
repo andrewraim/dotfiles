@@ -7,5 +7,7 @@ runtime status.vim
 runtime r.vim
 runtime markdown.vim
 runtime send.vim
-runtime plugin.vim
+
+"Let's manage plugins from outside ...
+"runtime plugin.vim
 
