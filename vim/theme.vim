@@ -23,5 +23,5 @@ hi CursorLine guibg=#303030 term=none cterm=none ctermbg=236
 
 " Use unicode to make pane borders look nicer
 set fillchars+=vert:│
-set fillchars+=stl:─,stlnc:─
+"set fillchars+=stl:─,stlnc:─
 
