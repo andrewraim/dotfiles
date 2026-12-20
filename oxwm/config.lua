@@ -111,6 +111,13 @@ local blocks = {
 		color = colors.grey,
 		underline = false,
 	}),
+	oxwm.bar.block.shell({
+		format = "{}",
+		command = lpath .. "wm-status virt",
+		interval = 10,
+		color = colors.grey,
+		underline = false,
+	}),
 	sep(),
 	oxwm.bar.block.shell({
 		format = "{}",
