@@ -468,7 +468,7 @@ oxwm.key.chord({
 -------------------------------------------------------------------------------
 -- Autostart
 -------------------------------------------------------------------------------
--- oxwm.autostart("picom")
--- oxwm.autostart("redshift")
--- oxwm.autostart(os.getenv("HOME") .. "/.fehbg")
+oxwm.autostart("picom")
+oxwm.autostart("redshift")
+oxwm.autostart(os.getenv("HOME") .. "/.fehbg")
 
