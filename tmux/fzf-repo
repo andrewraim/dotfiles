@@ -1,6 +1,6 @@
-#!/bin/bash
+#!/usr/bin/env bash
 
-PROGNAME=$(basename $0)
+PROGNAME=$(basename "$0")
 
 window=false
 session=false
@@ -21,7 +21,7 @@ usage()
 
 while getopts "hsw" opt; do
 	case "$opt" in
-		y)
+		h)
 		usage
 		exit 0
 		;;
@@ -57,11 +57,11 @@ while IFS= read -r line || [[ -n "$line" ]]; do
 	line="${line/#\~/$HOME}"
 	line="${line@P}"
 	repo_paths+=("$line")
-done < ${repo_file}
+done < "${repo_file}"
 
 # Find folders that contain .git folders and display list in fzf
-dir=$(find "${repo_paths[@]}" -maxdepth 2 -type d -name '.git' 2>/dev/null | 
-	xargs -d '\n' dirname |
+dir=$(find "${repo_paths[@]}" -maxdepth 2 -type d -name '.git' -print0 2>/dev/null | 
+	xargs -0 dirname |
 	fzf --height 100% --reverse --border --prompt="Open project as session: ")
 
 # Check if something failed (includes selection being cancelled)
@@ -70,8 +70,8 @@ if [[ "${status}" -ne 0 ]]; then
  	exit ${status}
 fi
 
-repo_name=$(basename ${dir})
-repo_path="$(realpath "$dir")"
+repo_name=$(basename "${dir}")
+repo_path=$(realpath "${dir}")
 
 if $session; then
 	# Start a tmux session (or load if it already exists) with the selection in
