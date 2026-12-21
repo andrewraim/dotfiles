@@ -163,12 +163,8 @@ local blocks = {
 		click = { command = "arandr" },
 	}),
 	sep(),
-	oxwm.bar.block.datetime({
-		format = "{}",
-		date_format = "%a %m/%d %H:%M",
-		interval = 1,
-		color = colors.grey,
-		underline = false,
+	oxwm.bar.block.systray({
+		color = colors.fg,
 	}),
 	oxwm.bar.block.shell({
 		format = "",
@@ -178,8 +174,12 @@ local blocks = {
 		underline = false,
 		click = { command = lpath .. "wm-popup fetch" },
 	}),
-	oxwm.bar.block.systray({
-		color = colors.fg,
+	oxwm.bar.block.datetime({
+		format = "{}",
+		date_format = "%a %m/%d %H:%M",
+		interval = 1,
+		color = colors.grey,
+		underline = false,
 	}),
 };
 
