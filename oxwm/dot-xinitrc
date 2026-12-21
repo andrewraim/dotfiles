@@ -13,5 +13,5 @@ dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
 
 # Start oxwm
-exec ${HOME}/.local/bin/oxwm
+exec oxwm
 
