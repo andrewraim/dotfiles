@@ -75,8 +75,10 @@ repo_path=$(realpath "${dir}")
 
 if $session; then
 	# Start a tmux session (or load if it already exists) with the selection in
-	# a new terminal via XDG.
-	x-terminal-emulator --title "${repo_name}" -d "${repo_path}" -e tmux new-session -A -s "${repo_name}"
+	# a new terminal via XDG. We jump through some hoops here to make sure that
+	# we launch the terminal an detach cleanly.
+	setsid -f x-terminal-emulator -t "${repo_name}" -d "${repo_path}" -e env \
+		-u TMUX tmux new-session -A -s ${repo_name} </dev/null >/dev/null 2>&1
 elif $window; then
 	# Start a tmux window in the current session with the selection.
 	tmux new-window -c "${repo_path}" -n "${repo_name}"
