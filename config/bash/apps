@@ -21,7 +21,7 @@ export QT_IM_MODULE=fcitx
 # For locally installed apps, the recommended workflow is to place the
 # executable (or symlink) into local bin. Only add environment variables
 # if they are needed by the app.
-export PATH=$HOME/.local/bin:$PATH
+export PATH=$HOME/local/lib/sh:/$HOME/.local/bin:$PATH
 
 # Connect to SSH agent; assumes service is running
 export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
