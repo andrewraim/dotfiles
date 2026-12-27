@@ -6,6 +6,12 @@ xset +dpms
 xset dpms 0 1200 0
 xss-lock -- slock &
 
+# Automatically detect when an external monitor is plugged in and switch to it
+# This is only relevant to laptops... should it go elsewhere?
+if command -v autorandr > /dev/null 2>&1; then
+	autorandr --change
+fi
+
 # Workaround for problems with xdg-desktop-portal service. This causes some
 # applications to take a very long time to start up.
 export XDG_CURRENT_DESKTOP=sway
