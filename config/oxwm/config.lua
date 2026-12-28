@@ -20,8 +20,8 @@ local machine = require("machine")
 -- Define your variables here for easy customization throughout the config.
 -- This makes it simple to change keybindings, colors, and settings in one place.
 
--- local lpath = os.getenv("HOME") .. "/.local/bin/"
-local lpath = ""
+local lpath = os.getenv("HOME") .. "/.local/bin/"
+-- local lpath = ""
 local modkey = "Mod4"
 local terminal = lpath .. "st"
 
