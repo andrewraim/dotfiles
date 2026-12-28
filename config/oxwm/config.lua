@@ -23,7 +23,7 @@ local machine = require("machine")
 local lpath = os.getenv("HOME") .. "/.local/bin/"
 -- local lpath = ""
 local modkey = "Mod4"
-local terminal = lpath .. "st"
+local terminal = "st"
 
 -- Color palette - customize these to match your theme
 -- Alternatively you can import other files in here, such as
