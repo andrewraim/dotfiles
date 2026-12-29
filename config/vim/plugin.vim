@@ -19,7 +19,3 @@ endfunction
 
 call s:ensure('ubaldot/vim-outline')
 call s:ensure('jamessan/vim-gnupg')
-
-" ----- Configuration -----
-runtime vim-outline.vim
-

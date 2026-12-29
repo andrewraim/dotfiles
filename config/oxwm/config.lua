@@ -20,10 +20,10 @@ local machine = require("machine")
 -- Define your variables here for easy customization throughout the config.
 -- This makes it simple to change keybindings, colors, and settings in one place.
 
--- local lpath = os.getenv("HOME") .. "/.local/bin/"
-local lpath = ""
+local lpath = os.getenv("HOME") .. "/.local/bin/"
+-- local lpath = ""
 local modkey = "Mod4"
-local terminal = lpath .. "st"
+local terminal = "st"
 
 -- Color palette - customize these to match your theme
 -- Alternatively you can import other files in here, such as
@@ -74,20 +74,17 @@ local function sep()
 end
 
 -- Define your blocks
--- Similar to widgets in qtile, or dwmblocks
 local blocks = {
-	--[[
-	-- This takes a second to update, and it needs another script to run to set
-	-- the property.
-	oxwm.bar.block.shell({
-		format = " {}",
-		command = "xprop -root -notype | sed -n -r 's/WM_NAME = \"(.*)\"/\\1/p'",
-		interval = 1,
-		color = colors.grey,
-		underline = false,
-	}),
-	sep(),
-	--]]
+	-- Update the window name. This takes a second to update, and it requires
+	-- another script to run to set the property.
+	-- oxwm.bar.block.shell({
+	-- 	format = " {}",
+	-- 	command = "xprop -root -notype | sed -n -r 's/WM_NAME = \"(.*)\"/\\1/p'",
+	-- 	interval = 1,
+	-- 	color = colors.grey,
+	-- 	underline = false,
+	-- }),
+	-- sep(),
 	oxwm.bar.block.shell({
 		format = "{}",
 		command = lpath .. "wm-status windows",
