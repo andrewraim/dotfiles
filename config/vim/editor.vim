@@ -65,8 +65,10 @@ set smartcase
 " set number
 " set relativenumber
 
-" Use the system clipboard, which is "XA_SECONDARY" in X11.
-set clipboard=unnamedplus
+" Can connect to the system clipboard - "XA_SECONDARY" in X11. But this can
+" lead to Vim hanging sometimes and I don't use it much.
+" set clipboard=unnamedplus
+set clipboard=exclude:.*
 
 " c: Auto-wraps comments.
 " r: Inserts the comment leader automatically when you press Enter.

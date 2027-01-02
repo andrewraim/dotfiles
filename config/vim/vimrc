@@ -4,8 +4,8 @@ runtime theme.vim
 runtime keybinds.vim
 runtime completion.vim
 runtime status.vim
-runtime r.vim
-runtime markdown.vim
+"runtime r.vim
+"runtime markdown.vim
 runtime send.vim
 
 "Let's manage plugins from outside ...
